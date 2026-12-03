@@ -4,4 +4,5 @@
 brand-health/
 .vscode/
 __pycache__/
-/models/deberta_absa_ft/
+/models/deberta_absa_ft/*
+!/models/deberta_absa_ft/.gitkeep
