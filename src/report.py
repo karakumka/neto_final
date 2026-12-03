@@ -35,7 +35,8 @@ Strict rules:
 - Mention the overall sentiment background.
 - Mention positive signals if they are present.
 - Mention negative or risky signals if they are present.
-- If there are few articles, explicitly say that conclusions are preliminary.
+- Discuss limitations based on the provided data: coverage of the selected period and possible sentiment classification errors.
+- Do not invent the number of articles when discussing limitations.
 - The report must be about {company_name} only.
 - Mention article titles only when they are important for explaining the conclusion.
 - Do not include raw confidence values with many decimals.
@@ -52,8 +53,10 @@ Strict rules:
 
 Language rules:
 - Use grammatically correct Russian.
-- If period_days = 1, write "за последний день".
-- If period_days is greater than 1, write "за последние {period_days} дней".
+- The requested analysis period is exactly {period_days} days.
+- Never change this period or infer it from the publication dates.
+- The total number of analyzed articles is exactly {summary["total_articles"]}.
+- Do not confuse the analysis period with the number of articles.
 - Use "одна статья", "две статьи", "три статьи", "пять статей" correctly.
 - Avoid awkward phrases like "в течение последних 1 дня" or "два статьи".
 

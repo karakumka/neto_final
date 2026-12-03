@@ -1,5 +1,3 @@
-# src/pipeline.py
-
 from src.request_parser import parse_brand_health_request
 from src.api_client import fetch_articles_for_ticker
 from src.preprocessing import preprocess_articles
@@ -25,7 +23,12 @@ def analyze_brand_health(user_query: str) -> dict:
     period_days = parsed_request["period_days"]
 
     raw_df = fetch_articles_for_ticker(ticker=ticker, period=period_days)
+    if raw_df.empty:
+        raise ValueError("За выбранный период новости не найдены.")
+    
     preprocessed_df = preprocess_articles(raw_df)
+    if preprocessed_df.empty:
+        raise ValueError("За выбранный период не найдено новостей с явным упоминанием компании.")
 
     result_df = predict_sentiment(preprocessed_df)
     result_df = add_confidence(result_df)

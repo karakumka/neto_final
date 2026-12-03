@@ -40,10 +40,7 @@ def fetch_articles_for_ticker(ticker: str, period: int = 7, limit: int = 1000,
         Если не удалось получить данные или разобрать данные из Massive API.
     """
 
-    api_key = os.getenv("MASSIVE_API_KEY")
-
-    if api_key is None:
-        api_key = os.getenv("MASSIVE_API_KEY")
+    api_key = api_key or os.getenv("MASSIVE_API_KEY")
 
     if not api_key:
         raise ValueError("MASSIVE_API_KEY environment variable is not set.")
@@ -77,20 +74,12 @@ def fetch_articles_for_ticker(ticker: str, period: int = 7, limit: int = 1000,
         publisher = article.get("publisher") or {}
         publisher_name = publisher.get("name")
 
-        insights = article.get("insights") or []
-
-        for insight in insights:
-            insight_ticker = insight.get("ticker")
-
-            if insight_ticker == ticker:
-                all_rows.append(
-                    {
-                        "published_utc": published_utc,
-                        "title": title,
-                        "description": description,
-                        "publisher": publisher_name,
-                        "ticker": insight_ticker
-                    }
-                )
+        all_rows.append({
+            "published_utc": published_utc,
+            "title": title,
+            "description": description,
+            "publisher": publisher_name,
+            "ticker": ticker
+        })
 
     return pd.DataFrame(all_rows)

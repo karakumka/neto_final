@@ -16,7 +16,7 @@ st.markdown(
 )
 
 
-user_query = st.text_input("ВВЕДИТЕ ЗАПРОС:", placeholder="Пример: 'Проанализируй бренд Nvidia за последние три дня'")
+user_query = st.text_input("ВВЕДИТЕ ЗАПРОС:", placeholder="Пример: 'Проанализируй бренд Google за последние три дня'")
 
 run_button = st.button("АНАЛИЗ")
 
@@ -127,6 +127,9 @@ if run_button:
             st.subheader("4. Отчет:")
 
             st.write(report)
+
+        except ValueError as error:
+            st.warning(str(error))
 
         except Exception as error:
             st.error("Ошибка анализа")

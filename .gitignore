@@ -1,12 +1,7 @@
 *.zip
 *.bin
 .env
-/notebooks/catboost_info
-/catboost_info
-/models/model_sbert
 brand-health/
 .vscode/
 __pycache__/
-Project.ipynb
-Project_Dataset_Massive.ipynb
-sequence.md
+/models/deberta_absa_ft/
